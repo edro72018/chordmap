@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'music.dart';
 import 'widgets/instruments.dart';
 
@@ -9,10 +10,32 @@ class AcordeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Acorde · Explora tu sonido',
+    title: 'ChordMap · Explora tu sonido',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,
+      textTheme: GoogleFonts.robotoTextTheme(),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(64, 56),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          textStyle: GoogleFonts.roboto(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          minimumSize: const Size(80, 68),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+          iconSize: 22,
+          textStyle: GoogleFonts.roboto(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF24755E)),
     ),
     home: const Studio(),
@@ -67,7 +90,7 @@ class _StudioState extends State<Studio> {
     return Scaffold(
       appBar: AppBar(
         leading: const Icon(Icons.graphic_eq_rounded),
-        title: const Text('Acorde'),
+        title: const Text('ChordMap'),
         backgroundColor: theme.colorScheme.surfaceContainer,
       ),
       body: SafeArea(
@@ -259,6 +282,14 @@ class _StudioState extends State<Studio> {
               children: [
                 for (var i = 0; i < 3; i++)
                   ActionChip(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 12,
+                    ),
+                    labelStyle: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                     label: Text(['Do mayor', 'La menor 7', 'Do / Mi'][i]),
                     avatar: const Icon(Icons.north_east, size: 18),
                     onPressed: () => example(i),
